@@ -3,6 +3,7 @@
 #include <filesystem>
 
 #include "../Asset/Texture2D.h"
+#include "../Asset/Font.h"
 
 void AssetManager::Begin()
 {
@@ -40,13 +41,20 @@ void AssetManager::LoadAsset()
 
 		const std::filesystem::path FilePath = Entry.path();
 
-		if (FilePath.extension() != L".png")
-			continue;
-
+		if (FilePath.extension() == L".png")
+		{
 #ifdef _DEBUG
-		printf("AssetManager LoadAsset Debug Log : Image Path -> %ls\n", FilePath.c_str());
+			printf("AssetManager LoadAsset Debug Log : Image Path -> %ls\n", FilePath.c_str());
 #endif
-		AddAsset<Texture2D>(FilePath);
+			AddAsset<Texture2D>(FilePath);
+		}
+		else if (FilePath.extension() == L".otf")
+		{
+#ifdef _DEBUG
+			printf("AssetManager LoadAsset Debug Log : Image Path -> %ls\n", FilePath.c_str());
+#endif
+			AddAsset<Font>(FilePath);
+		}
 	}
 }
 

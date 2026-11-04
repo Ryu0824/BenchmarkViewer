@@ -27,6 +27,7 @@ if(WIN32)
 		src/Window/Component/Renderer.cpp
 		src/Window/Asset/Asset.cpp
 		src/Window/Asset/Texture2D.cpp
+		src/Window/Asset/Font.cpp
 		src/Window/Manager/InputManager.cpp
 		src/Window/Manager/ConsoleManager.cpp
 		src/Window/Manager/RenderManager.cpp

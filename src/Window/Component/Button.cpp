@@ -3,6 +3,9 @@
 #include "Transform.h"
 #include "../Object/Object.h"
 
+#include "../Manager/AssetManager.h"
+#include "../Asset/Font.h"
+
 void Button::Begin(HWND WindowHandle)
 {
 }
@@ -70,7 +73,7 @@ void Button::Render(HDC dc)
 	UMath::Vector2 Position = TransformComp->GetPosition();
 	UMath::Vector2 Scale = TransformComp->GetScale();
 
-	if (State == ButtonState::None || State == ButtonState::OnMouseUp ||State == ButtonState::OnMouseExit|| State == ButtonState::OnMouseEnter)
+	if (State == ButtonState::None || State == ButtonState::OnMouseUp || State == ButtonState::OnMouseExit || State == ButtonState::OnMouseEnter)
 	{
 		if (ButtonTexture[0])
 		{
@@ -151,6 +154,15 @@ void Button::Render(HDC dc)
 				int(Position.y + Scale.y / 2.f));
 		}
 	}
+
+	Font* font = AssetManager::GetInstance().GetAsset<Font>(L"Pretendard-Bold");
+	SelectObject(dc, font->GetFont());
+
+	SetBkMode(dc, TRANSPARENT);
+	SetTextColor(dc, RGB(0, 0, 0));
+
+	RECT rect = { (LONG)(Position.x - Scale.x / 2.f), (LONG)(Position.y - Scale.y / 2.f), (LONG)(Position.x + Scale.x / 2.f), (LONG)(Position.y + Scale.y / 2.f) };
+	DrawTextW(dc, L"Test", -1, &rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 }
 
 void Button::End()

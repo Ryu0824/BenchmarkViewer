@@ -32,7 +32,7 @@ public:
 		if (iter != Assets.end())
 		{
 #ifdef _DEBUG
-			printf("AssetManager AddAsset Func : %ls Already Exists Key this Asset\n",FilePath.c_str());
+			printf("AssetManager AddAsset Func : %ls Already Exists Key this Asset\n", FilePath.c_str());
 #endif
 			return;
 		}
@@ -40,10 +40,14 @@ public:
 		T* Asset = new T;
 		if (Asset->Load(FilePath))
 		{
-			Assets.insert({ FilePath, Asset });
+			size_t FindIndex = FilePath.rfind(L"\\");
+			size_t FindLastIndex = FilePath.rfind(L".");
+			Asset->SetName(FilePath.substr(FindIndex + 1, FindLastIndex - FindIndex - 1));
+			Asset->SetFilePath(FilePath);
 
+			Assets.insert({ Asset->GetName(), Asset });
 #ifdef _DEBUG
-			printf("AssetManager AddAsset Func : %ls Asset Load Successed!!\n", FilePath.c_str());
+			printf("AssetManager AddAsset Func : %ls Asset Load Successed!!\n", Asset->GetName().c_str());
 #endif
 		}
 	}

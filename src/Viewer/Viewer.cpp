@@ -9,7 +9,7 @@ void Viewer::Begin(HWND WindowHandle)
 	Transform* TransformComp = BackGroundObject->AddComponent<Transform>();
 	Renderer* RenderComp = BackGroundObject->AddComponent<Renderer>();
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BackGroundImage.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BackGroundImage"));
 	TransformComp->SetPosition(UMath::Vector2(640.f, 360.f));
 	TransformComp->SetScale(UMath::Vector2(1280.f, 720.f));
 
@@ -21,9 +21,9 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp = ResourceAddBtn->AddComponent<Transform>();
 	Button* ButtonComp = ResourceAddBtn->AddComponent<Button>();
 
-	ButtonComp->SetTexture(0, AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\Idle.png"));
-	ButtonComp->SetTexture(1, AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\Selected.png"));
-	ButtonComp->SetTexture(2, AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\Pressed.png"));
+	ButtonComp->SetTexture(0, AssetManager::GetInstance().GetAsset<Texture2D>(L"Idle"));
+	ButtonComp->SetTexture(1, AssetManager::GetInstance().GetAsset<Texture2D>(L"Selected"));
+	ButtonComp->SetTexture(2, AssetManager::GetInstance().GetAsset<Texture2D>(L"Pressed"));
 
 	ButtonComp->SetClickEvent([&]()
 		{
@@ -42,7 +42,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(680.f, 100.f));
 	TransformComp->SetScale(UMath::Vector2(950.f, 51.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(ResourceSummaryTitle);
 
@@ -53,7 +53,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(605.f, 280.f));
 	TransformComp->SetScale(UMath::Vector2(800.f, 280.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(GraphBackGround);
 
@@ -64,7 +64,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(605.f, 550.f));
 	TransformComp->SetScale(UMath::Vector2(800.f, 230.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(DetailBackGround);
 
@@ -75,7 +75,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(1130.f, 215.f));
 	TransformComp->SetScale(UMath::Vector2(230.f, 150.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(RankBoard);
 
@@ -86,7 +86,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(1130.f, 365.f));
 	TransformComp->SetScale(UMath::Vector2(230.f, 130.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(ImproveMentRateBoard);
 
@@ -97,7 +97,7 @@ void Viewer::Begin(HWND WindowHandle)
 	TransformComp->SetPosition(UMath::Vector2(1130.f, 530.f));
 	TransformComp->SetScale(UMath::Vector2(230.f, 180.f));
 
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"G:\\Dev\\BenchmarkViewer\\build\\vs2026-x64-debug\\Debug\\Asset\\BenchMarkViwerDashBoard2.png"));
+	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
 
 	Objects.push_back(EnviromentBoard);
 
