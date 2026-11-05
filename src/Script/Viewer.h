@@ -16,12 +16,12 @@
 #include "../Window/Component/Renderer.h"
 #include "../BenchmarkData/BenchmarkData.h"
 
-class Viewer
+class Viewer : public Script
 {
 public:
 	void Begin(HWND WindowHandle);
 	void Update();
-	void Render(HDC dc);
+	void Render(HDC DeviceContext);
 	void End();
 
 private:

@@ -1,5 +1,16 @@
 #include "Object.h"
 
+void Object::Begin(HWND WindowHandle)
+{
+	for (uint32_t i = 0;i < (uint32_t)ComponentType::End;++i)
+	{
+		if (Comps[i])
+		{
+			Comps[i]->Begin(WindowHandle);
+		}
+	}
+}
+
 void Object::Update()
 {
 	for (uint32_t i = 0;i < (uint32_t)ComponentType::End;++i)
@@ -11,13 +22,13 @@ void Object::Update()
 	}
 }
 
-void Object::Render(HDC dc)
+void Object::Render(HDC DeviceContext)
 {
 	for (uint32_t i = 0;i < (uint32_t)ComponentType::End;++i)
 	{
 		if (Comps[i])
 		{
-			Comps[i]->Render(dc);
+			Comps[i]->Render(DeviceContext);
 		}
 	}
 }

@@ -3,9 +3,10 @@
 #include <vector>
 #include <Windows.h>
 #include <string>
+#include "../Entity/Entity.h"
 #include "../Component/Component.h"
 
-class Object
+class Object : public Entity
 {
 public:
 	~Object()
@@ -20,8 +21,9 @@ public:
 		}
 	}
 
+	void Begin(HWND WindowHandle);
 	void Update();
-	void Render(HDC dc);
+	void Render(HDC DeviceContext);
 	void End();
 
 	template<typename T, typename... Args>
@@ -66,9 +68,6 @@ public:
 
 		return nullptr;
 	}
-
-	void SetName(const std::wstring InName) { Name = InName; }
-	std::wstring& GetName() { return Name; }
 
 private:
 	Component* Comps[(uint32_t)ComponentType::End] = {};

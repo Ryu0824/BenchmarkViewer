@@ -233,12 +233,12 @@ void Viewer::Update()
 	}
 }
 
-void Viewer::Render(HDC dc)
+void Viewer::Render(HDC DeviceContext)
 {
 	for (auto object : Objects)
 	{
 		if (object)
-			object->Render(dc);
+			object->Render(DeviceContext);
 	}
 }
 
