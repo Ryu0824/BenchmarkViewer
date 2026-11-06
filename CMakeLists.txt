@@ -14,10 +14,11 @@ if(WIN32)
 	add_executable(BenchmarkViewer WIN32 
 		src/WinMain.cpp 
 		src/Window/WindowClass.cpp
-		src/Viewer/Viewer.cpp
 		src/Window/Entity/Entity.cpp
 		src/Window/Scene/Scene.cpp
 		src/Window/Object/Object.cpp
+		src/Window/Script/Script.cpp
+		src/Window/Script/Viewer.cpp
 		src/Window/Component/Component.cpp
 		src/Window/Component/Transform.cpp
 		src/Window/Component/Button.cpp

@@ -5,7 +5,9 @@
 #include <string>
 #include "../Entity/Entity.h"
 #include "../Component/Component.h"
+#include "../Script/Script.h"
 
+class Scene;
 class Object : public Entity
 {
 public:
@@ -13,7 +15,7 @@ public:
 	{
 		for (uint32_t i = 0;i < (uint32_t)ComponentType::End;++i)
 		{
-			if (Comps[i])	
+			if (Comps[i])
 			{
 				delete Comps[i];
 				Comps[i] = nullptr;
@@ -69,7 +71,28 @@ public:
 		return nullptr;
 	}
 
+	template<typename T>
+	T* AddScript()
+	{
+		T* ScriptInstance = new T;
+
+		Scripts.push_back(ScriptInstance);
+
+		return ScriptInstance;
+	}
+
+	void RemoveScript()
+	{
+
+	}
+
+	void SetScene(Scene* InMyScene) { MyScene = InMyScene;}
+
+	Scene* GetScene() const{ return MyScene;}
+
 private:
 	Component* Comps[(uint32_t)ComponentType::End] = {};
-	std::wstring Name = {};
+	std::vector<Script*> Scripts = {};
+
+	Scene* MyScene;
 };

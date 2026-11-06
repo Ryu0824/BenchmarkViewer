@@ -1,106 +1,9 @@
 #include "Viewer.h"
 
-#include "../Window/Manager/AssetManager.h"
+#include "../Manager/AssetManager.h"
 
 void Viewer::Begin(HWND WindowHandle)
 {
-	// 0. BackGround
-	Object* BackGroundObject = new Object;
-	Transform* TransformComp = BackGroundObject->AddComponent<Transform>();
-	Renderer* RenderComp = BackGroundObject->AddComponent<Renderer>();
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BackGroundImage"));
-	TransformComp->SetPosition(UMath::Vector2(640.f, 360.f));
-	TransformComp->SetScale(UMath::Vector2(1280.f, 720.f));
-
-	Objects.push_back(BackGroundObject);
-
-	// 4 Object
-	// 1-1. BenchMark Resource Add Button
-	Object* ResourceAddBtn = new Object;
-	TransformComp = ResourceAddBtn->AddComponent<Transform>();
-	Button* ButtonComp = ResourceAddBtn->AddComponent<Button>();
-
-	ButtonComp->SetTexture(0, AssetManager::GetInstance().GetAsset<Texture2D>(L"Idle"));
-	ButtonComp->SetTexture(1, AssetManager::GetInstance().GetAsset<Texture2D>(L"Selected"));
-	ButtonComp->SetTexture(2, AssetManager::GetInstance().GetAsset<Texture2D>(L"Pressed"));
-
-	ButtonComp->SetClickEvent([&]()
-		{
-			this->OpenFile();
-		});
-
-	TransformComp->SetPosition(UMath::Vector2(91.f, 124.f));
-	TransformComp->SetScale(UMath::Vector2(152.f, 48.f));
-
-	Objects.push_back(ResourceAddBtn);
-
-	Object* ResourceSummaryTitle = new Object;
-	TransformComp = ResourceSummaryTitle->AddComponent<Transform>();
-	RenderComp = ResourceSummaryTitle->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(680.f, 100.f));
-	TransformComp->SetScale(UMath::Vector2(950.f, 51.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(ResourceSummaryTitle);
-
-	Object* GraphBackGround = new Object;
-	TransformComp = GraphBackGround->AddComponent<Transform>();
-	RenderComp = GraphBackGround->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(605.f, 280.f));
-	TransformComp->SetScale(UMath::Vector2(800.f, 280.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(GraphBackGround);
-
-	Object* DetailBackGround = new Object;
-	TransformComp = DetailBackGround->AddComponent<Transform>();
-	RenderComp = DetailBackGround->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(605.f, 550.f));
-	TransformComp->SetScale(UMath::Vector2(800.f, 230.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(DetailBackGround);
-
-	Object* RankBoard = new Object;
-	TransformComp = RankBoard->AddComponent<Transform>();
-	RenderComp = RankBoard->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(1130.f, 215.f));
-	TransformComp->SetScale(UMath::Vector2(230.f, 150.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(RankBoard);
-
-	Object* ImproveMentRateBoard = new Object;
-	TransformComp = ImproveMentRateBoard->AddComponent<Transform>();
-	RenderComp = ImproveMentRateBoard->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(1130.f, 365.f));
-	TransformComp->SetScale(UMath::Vector2(230.f, 130.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(ImproveMentRateBoard);
-
-	Object* EnviromentBoard = new Object;
-	TransformComp = EnviromentBoard->AddComponent<Transform>();
-	RenderComp = EnviromentBoard->AddComponent<Renderer>();
-
-	TransformComp->SetPosition(UMath::Vector2(1130.f, 530.f));
-	TransformComp->SetScale(UMath::Vector2(230.f, 180.f));
-
-	RenderComp->SetTexture(AssetManager::GetInstance().GetAsset<Texture2D>(L"BenchMarkViwerDashBoard2"));
-
-	Objects.push_back(EnviromentBoard);
-
 	// 1-2. BenchMark Resource Remove Button
 	//Object* ResourecRemoveBtn = new Object;
 	//TransformComp = ResourecRemoveBtn->AddComponent<Transform>();
@@ -226,34 +129,14 @@ void Viewer::Begin(HWND WindowHandle)
 
 void Viewer::Update()
 {
-	for (auto object : Objects)
-	{
-		if (object)
-			object->Update();
-	}
 }
 
 void Viewer::Render(HDC DeviceContext)
 {
-	for (auto object : Objects)
-	{
-		if (object)
-			object->Render(DeviceContext);
-	}
 }
 
 void Viewer::End()
 {
-	for (auto Obj : Objects)
-	{
-		if (Obj)
-		{
-			Obj->End();
-
-			delete Obj;
-			Obj = nullptr;
-		}
-	}
 }
 
 bool Viewer::OpenFile()
@@ -291,84 +174,84 @@ bool Viewer::OpenFile()
 	return true;
 }
 
-void Viewer::AddResource(std::wstring FilePath)
-{
-	// 1. Parsing
-	BenchMarkData Data;
-	bool Result = Data.Parsing(FilePath);
-
-	// error 시 로그 추가
-	if (!Result)
-	{
-		return;
-	}
-	BenchMarkViewerSetting ViewerSetting;
-	ViewerSetting.Data = Data;
-
-	ViewerSetting.Init(this);
-
-	Datas.push_back(ViewerSetting);
-
-	// 2. Parsing 성공 시 ListBox 추가
-	Object* ListBoxObject = FindObject(L"ResourceListBox");
-
-	if (ListBoxObject)
-	{
-		ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
-		if (ListBoxComp)
-		{
-			ListBoxComp->AddRowData(FilePath);
-		}
-	}
-}
-
-void Viewer::RemoveResource()
-{
-	Object* ListBoxObject = FindObject(L"ResourceListBox");
-
-	if (ListBoxObject)
-	{
-		ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
-		LRESULT Index = ListBoxComp->GetSelectedIndex();
-
-		if (static_cast<size_t>(Index) >= Datas.size()) return;
-
-		BenchMarkViewerSetting BenchMarkData = Datas[Index];
-		if (BenchMarkData.IsSelected)
-		{
-			BenchMarkData.Reset();
-		}
-
-		Datas.erase(Datas.begin() + Index);
-		ListBoxComp->RemoveRowData();
-	}
-}
-
-void Viewer::SelectResource()
-{
-	Object* ListBoxObject = FindObject(L"ResourceListBox");
-	ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
-
-	if (ListBoxComp)
-	{
-		LRESULT Index = ListBoxComp->GetSelectedIndex();
-		if (static_cast<size_t>(Index) >= Datas.size())return;
-
-		Datas[CurrentListIndex].IsSelected = false;
-		CurrentListIndex = Index;
-		Datas[Index].Selected();
-	}
-}
-
-void Viewer::SelectMeasureMentChart()
-{
-	if (Datas.size() == 3)return;
-	Object* MeasureMentObject = FindObject(L"MeasureMentListObject");
-	ListBox* ListBoxComp = MeasureMentObject->GetComponent<ListBox>();
-
-	if (ListBoxComp)
-	{
-		LRESULT Index = ListBoxComp->GetSelectedIndex();
-		Datas[CurrentListIndex].PushChart(static_cast<int>(Index));
-	}
-}
+//void Viewer::AddResource(std::wstring FilePath)
+//{
+//	// 1. Parsing
+//	BenchMarkData Data;
+//	bool Result = Data.Parsing(FilePath);
+//
+//	// error 시 로그 추가
+//	if (!Result)
+//	{
+//		return;
+//	}
+//	BenchMarkViewerSetting ViewerSetting;
+//	ViewerSetting.Data = Data;
+//
+//	ViewerSetting.Init(this);
+//
+//	Datas.push_back(ViewerSetting);
+//
+//	// 2. Parsing 성공 시 ListBox 추가
+//	Object* ListBoxObject = FindObject(L"ResourceListBox");
+//
+//	if (ListBoxObject)
+//	{
+//		ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
+//		if (ListBoxComp)
+//		{
+//			ListBoxComp->AddRowData(FilePath);
+//		}
+//	}
+//}
+//
+//void Viewer::RemoveResource()
+//{
+//	Object* ListBoxObject = FindObject(L"ResourceListBox");
+//
+//	if (ListBoxObject)
+//	{
+//		ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
+//		LRESULT Index = ListBoxComp->GetSelectedIndex();
+//
+//		if (static_cast<size_t>(Index) >= Datas.size()) return;
+//
+//		BenchMarkViewerSetting BenchMarkData = Datas[Index];
+//		if (BenchMarkData.IsSelected)
+//		{
+//			BenchMarkData.Reset();
+//		}
+//
+//		Datas.erase(Datas.begin() + Index);
+//		ListBoxComp->RemoveRowData();
+//	}
+//}
+//
+//void Viewer::SelectResource()
+//{
+//	Object* ListBoxObject = FindObject(L"ResourceListBox");
+//	ListBox* ListBoxComp = ListBoxObject->GetComponent<ListBox>();
+//
+//	if (ListBoxComp)
+//	{
+//		LRESULT Index = ListBoxComp->GetSelectedIndex();
+//		if (static_cast<size_t>(Index) >= Datas.size())return;
+//
+//		Datas[CurrentListIndex].IsSelected = false;
+//		CurrentListIndex = Index;
+//		Datas[Index].Selected();
+//	}
+//}
+//
+//void Viewer::SelectMeasureMentChart()
+//{
+//	if (Datas.size() == 3)return;
+//	Object* MeasureMentObject = FindObject(L"MeasureMentListObject");
+//	ListBox* ListBoxComp = MeasureMentObject->GetComponent<ListBox>();
+//
+//	if (ListBoxComp)
+//	{
+//		LRESULT Index = ListBoxComp->GetSelectedIndex();
+//		Datas[CurrentListIndex].PushChart(static_cast<int>(Index));
+//	}
+//}

@@ -1,28 +1,29 @@
 #pragma once
 
 #include <vector>
-#include "../Window/Object/Object.h"
+#include "../Object/Object.h"
 #include <Windows.h>
 #include <string>
-#include "../Window/Manager/EventManager.h"
+#include "../Manager/EventManager.h"
 
-#include "../Window/Component/Button.h"
-#include "../Window/Component/Transform.h"
-#include "../Window/Component/ListBox.h"
-#include "../Window/Component/TextBox.h"
-#include "../Window/Component/ListView.h"
-#include "../Window/Component/BarChart.h"
-#include "../Window/Component/ChartGroup.h"
-#include "../Window/Component/Renderer.h"
-#include "../BenchmarkData/BenchmarkData.h"
+#include "../Component/Button.h"
+#include "../Component/Transform.h"
+#include "../Component/ListBox.h"
+#include "../Component/TextBox.h"
+#include "../Component/ListView.h"
+#include "../Component/BarChart.h"
+#include "../Component/ChartGroup.h"
+#include "../Component/Renderer.h"
+#include "../../BenchmarkData/BenchmarkData.h"
+#include "Script.h"
 
 class Viewer : public Script
 {
 public:
-	void Begin(HWND WindowHandle);
-	void Update();
-	void Render(HDC DeviceContext);
-	void End();
+	virtual void Begin(HWND WindowHandle) override;
+	virtual void Update() override;
+	virtual void Render(HDC DeviceContext) override;
+	virtual void End() override;
 
 private:
 	bool OpenFile();
@@ -31,26 +32,6 @@ private:
 	void SelectResource();
 
 	void SelectMeasureMentChart();
-
-	Object* FindObject(const std::wstring& Name)
-	{
-		std::vector<Object*>::iterator iter = Objects.begin();
-		Object* ReturnObject = nullptr;
-		for (;iter != Objects.end();iter++)
-		{
-			Object* FindObject = *iter;
-			if (FindObject)
-			{
-				if (FindObject->GetName() == Name)
-				{
-					ReturnObject = FindObject;
-					break;
-				}
-			}
-		}
-
-		return ReturnObject;
-	}
 
 private:
 	class BenchMarkViewerSetting
@@ -171,7 +152,6 @@ private:
 	};
 
 private:
-	std::vector<Object*> Objects;
 	std::vector<BenchMarkViewerSetting> Datas;
 
 	Event<void(std::wstring)> ResourceAddEvent;
