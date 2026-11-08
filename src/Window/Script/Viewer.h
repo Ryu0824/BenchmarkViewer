@@ -52,7 +52,7 @@ private:
 		void Init(Viewer* Instance)
 		{
 			if (!Instance) return;
-			SelectTextBoxObject = Instance->FindObject(L"ResourceCurrentSelectBox")->GetComponent<TextBox>();
+			SelectTextBoxObject = GetOwner()->GetScene()->GetFindObject(L"ResourceCurrentSelectBox")->GetComponent<TextBox>();
 			MeasureMentListObject = Instance->FindObject(L"MeasureMentListObject")->GetComponent<ListBox>();
 			EnviromentObject = Instance->FindObject(L"EnviromentListView")->GetComponent<ListView>();
 			ChartGroupObject = Instance->FindObject(L"ChartGroupObject")->GetComponent<ChartGroup>();
